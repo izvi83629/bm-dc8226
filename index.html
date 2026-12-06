@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Member Profile Layout</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <style>
     * {
       box-sizing: border-box;
@@ -110,7 +111,7 @@
       width: 172px;
       height: 172px;
       background-color: #ffffff;
-      padding: 8px;
+      padding: 10px;
       border: 1px solid #e5e7eb;
       display: flex;
       align-items: center;
@@ -119,9 +120,10 @@
       margin-bottom: 12px;
     }
 
-    .qr-box img {
-      width: 100%;
-      height: 100%;
+    .qr-box img,
+    .qr-box canvas {
+      width: 100% !important;
+      height: 100% !important;
       object-fit: contain;
       display: block;
     }
@@ -267,7 +269,7 @@ Profile</h2>
     <section class="details-section" id="detailsSection"></section>
 
     <footer class="footer-meta">
-      <div id="generatedText">Generated on: 06/12/2026 03:33 PM</div>
+      <div id="generatedText">Generated on: 06/12/2026 03:48 PM</div>
       <div class="footer-actions">
         <a href="#top">Back to Top</a> · <a href="#" onclick="window.print(); return false;">Print Page</a>
       </div>
@@ -286,7 +288,7 @@ Profile</h2>
       badgeCaption: "Member ID Number",
       badgePill: "D-61359",
       memberName: "SAYIM HOSSEN ASIF",
-      generatedOn: "Generated on: 06/12/2026 03:33 PM",
+      generatedOn: "Generated on: 06/12/2026 03:48 PM",
       topMeta: [
         { label: "Reg. Year", value: "2025", cls: "year" },
         { label: "Reg. Valid Till", value: "05/2035", cls: "valid" },
@@ -310,7 +312,14 @@ Profile</h2>
     function renderImage(id, src, fallback) {
       const el = document.getElementById(id);
       if (src && src.trim() !== "") {
-        el.innerHTML = `<img src="${src}" alt="${fallback}" />`;
+        const img = document.createElement("img");
+        img.src = src;
+        img.alt = fallback;
+        img.onerror = function () {
+          el.textContent = fallback;
+        };
+        el.innerHTML = "";
+        el.appendChild(img);
       } else {
         el.textContent = fallback;
       }
@@ -322,6 +331,30 @@ Profile</h2>
     const qrEl = document.getElementById("qrBox");
     if (profileData.qrCode && profileData.qrCode.trim() !== "") {
       qrEl.innerHTML = `<img src="${profileData.qrCode}" alt="QR Code" />`;
+    } else if (typeof QRCode !== "undefined") {
+      const qrPayload = [
+        `Member ID: ${profileData.badgePill}`,
+        `Name: ${profileData.memberName}`,
+        `Reg. Year: 2025`,
+        `Reg. Valid Till: 05/2035`,
+        `Portable Card No: Not Applicable`,
+        `Date of Birth: **/**/2001`,
+        `Blood Group: A+`,
+        `Father's Name: SURUJ JAMAN`,
+        `Mother's Name: JURNA BEGUM`,
+        `Address: VILL.- SHORALIABARI P.O SREEPUR ,  P,S GAZIPUR ,  DISTRICT , GAZIPUR`,
+        `Status: Active`
+      ].join("\n");
+
+      qrEl.innerHTML = "";
+      new QRCode(qrEl, {
+        text: qrPayload,
+        width: 152,
+        height: 152,
+        colorDark: "#111827",
+        colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.M
+      });
     } else {
       qrEl.innerHTML = `<span style="font-size:12px;color:#6b7280;">QR Code</span>`;
     }
