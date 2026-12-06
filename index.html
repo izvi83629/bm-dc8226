@@ -49,7 +49,7 @@
       line-height: 1.2;
     }
 
-    .admin-approve-text {
+    .in-progress-text {
       color: #dc2626;
       font-size: 16px;
       font-weight: 800;
@@ -232,9 +232,9 @@
     <header class="org-header">
       <div class="status-banner-wrap">
         <div class="paste-banner">
-          <h1 id="paymentText">Payment Complete</h1>
+          <h1 id="topStatusText">Data Replacing</h1>
         </div>
-        <div class="admin-approve-text" id="adminText">Need Admin Approve</div>
+        <div class="in-progress-text" id="subStatusText">In progress</div>
       </div>
     </header>
 
@@ -248,7 +248,7 @@ Profile</h2>
       <div class="qr-box" id="qrBox"></div>
 
       <div class="badge-caption" id="badgeCaption">Member ID Number</div>
-      <div class="badge-pill" id="badgePill">D-13005</div>
+      <div class="badge-pill" id="badgePill">D-61359</div>
 
       <div class="member-name" id="memberName">SAYIM HOSSEN ASIF</div>
     </section>
@@ -258,7 +258,7 @@ Profile</h2>
     <section class="details-section" id="detailsSection"></section>
 
     <footer class="footer-meta">
-      <div id="generatedText">Generated on: 25/11/2026 11:28 AM</div>
+      <div id="generatedText">Generated on: 06/12/2026 02:37 PM</div>
       <div class="footer-actions">
         <a href="#top">Back to Top</a> · <a href="#" onclick="window.print(); return false;">Print Page</a>
       </div>
@@ -267,16 +267,16 @@ Profile</h2>
 
   <script>
     const profileData = {
-      paymentText: "Payment Complete",
-      adminText: "Need Admin Approve",
+      topStatusText: "Data Replacing",
+      subStatusText: "In progress",
       sectionTitle: "Registered Member\nProfile",
       photo1: "photo1.jpg?v=2",
       photo2: "photo1.jpg?v=2",
       qrCode: "",
       badgeCaption: "Member ID Number",
-      badgePill: "D-13005",
+      badgePill: "D-61359",
       memberName: "SAYIM HOSSEN ASIF",
-      generatedOn: "Generated on: 25/11/2026 11:28 AM",
+      generatedOn: "Generated on: 06/12/2026 02:37 PM",
       topMeta: [
         { label: "Reg. Year", value: "2025", cls: "year" },
         { label: "Reg. Valid Till", value: "05/2035", cls: "valid" },
@@ -292,8 +292,8 @@ Profile</h2>
       ]
     };
 
-    document.getElementById("paymentText").textContent = profileData.paymentText;
-    document.getElementById("adminText").textContent = profileData.adminText;
+    document.getElementById("topStatusText").textContent = profileData.topStatusText;
+    document.getElementById("subStatusText").textContent = profileData.subStatusText;
     document.getElementById("sectionTitle").textContent = profileData.sectionTitle;
 
     function renderImage(id, src, fallback) {
