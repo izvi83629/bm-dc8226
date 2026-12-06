@@ -269,7 +269,7 @@ Profile</h2>
     <section class="details-section" id="detailsSection"></section>
 
     <footer class="footer-meta">
-      <div id="generatedText">Generated on: 06/12/2026 03:50 PM</div>
+      <div id="generatedText">Generated on: 06/12/2026 03:55 PM</div>
       <div class="footer-actions">
         <a href="#top">Back to Top</a> · <a href="#" onclick="window.print(); return false;">Print Page</a>
       </div>
@@ -288,7 +288,7 @@ Profile</h2>
       badgeCaption: "Member ID Number",
       badgePill: "D-61359",
       memberName: "SAYIM HOSSEN ASIF",
-      generatedOn: "Generated on: 06/12/2026 03:50 PM",
+      generatedOn: "Generated on: 06/12/2026 03:55 PM",
       topMeta: [
         { label: "Reg. Year", value: "2025", cls: "year" },
         { label: "Reg. Valid Till", value: "05/2035", cls: "valid" },
@@ -329,23 +329,23 @@ Profile</h2>
     renderImage("photo2Box", profileData.photo2, "Photo 2");
 
     const qrEl = document.getElementById("qrBox");
+    const qrPayload = [
+      `Member ID: ${profileData.badgePill}`,
+      `Name: ${profileData.memberName}`,
+      `Reg. Year: 2025`,
+      `Reg. Valid Till: 05/2035`,
+      `Portable Card No: Not Applicable`,
+      `Date of Birth: **/**/2001`,
+      `Blood Group: A+`,
+      `Father's Name: SURUJ JAMAN`,
+      `Mother's Name: JURNA BEGUM`,
+      `Address: VILL.- SHORALIABARI P.O SREEPUR ,  P,S GAZIPUR ,  DISTRICT , GAZIPUR`,
+      `Status: Active`
+    ].join("\n");
+
     if (profileData.qrCode && profileData.qrCode.trim() !== "") {
       qrEl.innerHTML = `<img src="${profileData.qrCode}" alt="QR Code" />`;
     } else if (typeof QRCode !== "undefined") {
-      const qrPayload = [
-        `Member ID: ${profileData.badgePill}`,
-        `Name: ${profileData.memberName}`,
-        `Reg. Year: 2025`,
-        `Reg. Valid Till: 05/2035`,
-        `Portable Card No: Not Applicable`,
-        `Date of Birth: **/**/2001`,
-        `Blood Group: A+`,
-        `Father's Name: SURUJ JAMAN`,
-        `Mother's Name: JURNA BEGUM`,
-        `Address: VILL.- SHORALIABARI P.O SREEPUR ,  P,S GAZIPUR ,  DISTRICT , GAZIPUR`,
-        `Status: Active`
-      ].join("\n");
-
       qrEl.innerHTML = "";
       new QRCode(qrEl, {
         text: qrPayload,
@@ -356,7 +356,9 @@ Profile</h2>
         correctLevel: QRCode.CorrectLevel.M
       });
     } else {
-      qrEl.innerHTML = `<span style="font-size:12px;color:#6b7280;">QR Code</span>`;
+      // CDN ব্লক বা অফলাইনে থাকলে ব্যাকআপ হিসেবে API ইমেজ লোড হবে
+      const fallbackUrl = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(qrPayload)}`;
+      qrEl.innerHTML = `<img src="${fallbackUrl}" alt="QR Code" />`;
     }
 
     document.getElementById("badgeCaption").textContent = profileData.badgeCaption;
